@@ -1,0 +1,74 @@
+name: pytest
+
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - 'examples/**'
+      - 'assets/**'
+      - 'docs/**'
+      - 'tests/benchmarks.py'
+      - 'LICENSE'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.github/workflows/publish-to-pypi.yml'
+      - '.github/workflows/zenodo-display.yml'
+      - '.github/workflows/tests_all_platform.yml'
+      - '.github/codecov.yml'
+      - '.github/Dockerfile'
+      - '.github/workflows/docker.yml'
+      - '.github/FUNDING.yml'
+      - '**/CITATION.*'
+
+  pull_request:
+    branches: [ "main" ]
+    paths-ignore:
+      - '**/*.md'
+      - 'examples/**'
+      - 'assets/**'
+      - 'docs/**'
+      - 'tests/benchmarks.py'
+      - 'LICENSE'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.github/workflows/publish-to-pypi.yml'
+      - '.github/workflows/zenodo-display.yml'
+      - '.github/workflows/tests_all_platform.yml'
+      - '.github/codecov.yml'
+      - '.github/Dockerfile'
+      - '.github/workflows/docker.yml'
+      - '.github/FUNDING.yml'
+      - '**/CITATION.*'
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+
+      - name: Sync dependencies
+        run: |
+          uv sync --dev
+
+      - name: Run tests
+        run: |
+          uv run pytest --cov=pyafv --cov-branch --cov-report=xml
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v6
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}

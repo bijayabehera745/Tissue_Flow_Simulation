@@ -28,13 +28,7 @@ The dimensionless **shape index** `p0 = P0 / √A0` is the key control parameter
 
 ## Initial State: Unrelaxed vs Relaxed
 
-Before running active dynamics, cells are placed randomly and relaxed to mechanical equilibrium under elastic forces only (no driving). The difference is stark:
-
-| Unrelaxed (random seeding) | Relaxed (500 steps, elastic only) |
-|:-:|:-:|
-| ![Unrelaxed initial state](initial_unrelaxed.png) | ![Relaxed initial state](initial_relaxed.png) |
-
-> Both images are generated automatically when you run `Simulate_2d_flow.py`.
+Before running active dynamics, cells are placed randomly and relaxed to mechanical equilibrium under elastic forces only (no driving). Run `Simulate_2d_flow.py` to generate `initial_unrelaxed.png` and `initial_relaxed.png` for comparison.
 
 ---
 
@@ -43,13 +37,7 @@ Before running active dynamics, cells are placed randomly and relaxed to mechani
 The flow simulation drives ~750 cells left-to-right past a circular obstacle.  
 Cells are coloured by their normalised area `A/A₀` (blue = compressed, red = stretched).
 
-### Matplotlib / PNG output — `p0 = 5.0`, 800 cells
-
-<video src="simulation_video_5.0_n800.mp4" controls width="100%"></video>
-
-### ParaView / VTP output — full field data
-
-<video src="paraview_sim_1.mp4" controls width="100%"></video>
+See [Simulation Outputs (Google Drive)](#simulation-outputs-google-drive) for the Matplotlib and ParaView videos.
 
 ---
 

@@ -83,6 +83,7 @@ Drive_Upload/
 
 # Ignore exported frames directories
 frames/
+Frame_Collection/
 
 # Ignore simulation arrays
 *.npy
@@ -92,11 +93,14 @@ trajectories.npy
 *.png
 *.pdf
 *.svg
-
-# Keep README reference images
-!initial_unrelaxed.png
-!initial_relaxed.png
-!pyafv/assets/*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.avif
+*.ico
 
 # Ignore video files
 *.mp4
@@ -105,10 +109,9 @@ trajectories.npy
 *.mkv
 *.webm
 *.gif
-
-# Keep README demo videos
-!paraview_sim_1.mp4
-!simulation_video_5.0_n800.mp4
+*.m4v
+*.mpeg
+*.mpg
 
 # Ignore presentation and document files
 *.pptx
